@@ -13,32 +13,38 @@ import (
 )
 
 func withCORS(handler http.Handler) http.Handler {
-	// Get allowed origins from environment variable or use defaults
+	// Get allowed origins from environment variable
 	allowedOriginsEnv := os.Getenv("CORS_ALLOWED_ORIGINS")
-	var allowedOrigins []string
-
+	
+	var corsOptions cors.Options
+	
 	if allowedOriginsEnv != "" {
 		// Split by comma if multiple origins are provided
-		allowedOrigins = strings.Split(allowedOriginsEnv, ",")
+		allowedOrigins := strings.Split(allowedOriginsEnv, ",")
 		// Trim whitespace from each origin
 		for i, origin := range allowedOrigins {
 			allowedOrigins[i] = strings.TrimSpace(origin)
 		}
+		corsOptions = cors.Options{
+			AllowedOrigins: allowedOrigins,
+			AllowedMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+			AllowedHeaders: []string{"Content-Type"},
+			AllowCredentials: false,
+		}
 	} else {
-		// Default origins for local development and Docker
-		allowedOrigins = []string{
-			"http://localhost:3000",
-			"http://127.0.0.1:3000",
-			"http://localhost:8080",
-			"http://127.0.0.1:8080",
+		// Default: Allow all origins for development using AllowedOriginFunc
+		// In production, you should set CORS_ALLOWED_ORIGINS to specific origins
+		corsOptions = cors.Options{
+			AllowedOriginFunc: func(origin string) bool {
+				return true // Allow all origins
+			},
+			AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+			AllowedHeaders:   []string{"Content-Type", "Authorization"},
+			AllowCredentials: false,
 		}
 	}
 
-	c := cors.New(cors.Options{
-		AllowedOrigins: allowedOrigins,
-		AllowedMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-		AllowedHeaders: []string{"Content-Type"},
-	})
+	c := cors.New(corsOptions)
 	return c.Handler(handler)
 }
 

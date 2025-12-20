@@ -15,17 +15,7 @@ func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 	// Log incoming request for debugging
 	log.Printf("HandleIngredients: Method=%s, Path=%s, Origin=%s", r.Method, r.URL.Path, r.Header.Get("Origin"))
 	
-	// Add CORS headers
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-
-	if r.Method == http.MethodOptions {
-		// Handle preflight request
-		log.Println("HandleIngredients: Handling OPTIONS preflight request")
-		w.WriteHeader(http.StatusOK)
-		return
-	}
+	// CORS is handled by middleware in main.go, no need to set headers here
 
 	if r.Method == http.MethodPost {
 		// Add a new ingredient
@@ -80,16 +70,7 @@ func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 }
 
 func HandleWeeklyMenu(w http.ResponseWriter, r *http.Request) {
-	// Add CORS headers
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-
-	if r.Method == http.MethodOptions {
-		// Handle preflight request
-		w.WriteHeader(http.StatusOK)
-		return
-	}
+	// CORS is handled by middleware in main.go, no need to set headers here
 
 	if r.Method == http.MethodPost {
 		// Add a new weekly menu
@@ -154,16 +135,7 @@ func HandleWeeklyMenu(w http.ResponseWriter, r *http.Request) {
 }
 
 func HandleSearchRecipes(w http.ResponseWriter, r *http.Request) {
-	// Add CORS headers
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
-	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-
-	if r.Method == http.MethodOptions {
-		// Handle preflight request
-		w.WriteHeader(http.StatusOK)
-		return
-	}
+	// CORS is handled by middleware in main.go, no need to set headers here
 
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
