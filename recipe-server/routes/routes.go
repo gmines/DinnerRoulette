@@ -3,6 +3,7 @@ package routes
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"recipe-server/database"
 	"recipe-server/models"
@@ -11,6 +12,9 @@ import (
 )
 
 func HandleIngredients(w http.ResponseWriter, r *http.Request) {
+	// Log incoming request for debugging
+	log.Printf("HandleIngredients: Method=%s, Path=%s, Origin=%s", r.Method, r.URL.Path, r.Header.Get("Origin"))
+	
 	// Add CORS headers
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
@@ -18,6 +22,7 @@ func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method == http.MethodOptions {
 		// Handle preflight request
+		log.Println("HandleIngredients: Handling OPTIONS preflight request")
 		w.WriteHeader(http.StatusOK)
 		return
 	}
@@ -34,9 +39,11 @@ func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 		query := "INSERT INTO Ingredients (Name, AddedDate) VALUES (?, ?)"
 		result, err := database.GetDB().Exec(query, ingredient.Name, ingredient.AddedDate)
 		if err != nil {
+			log.Printf("HandleIngredients POST: Database error: %v", err)
 			http.Error(w, "Failed to add ingredient", http.StatusInternalServerError)
 			return
 		}
+		log.Printf("HandleIngredients POST: Successfully added ingredient: %s", ingredient.Name)
 
 		// Get the inserted ID
 		id, err := result.LastInsertId()
