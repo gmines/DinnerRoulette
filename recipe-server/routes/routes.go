@@ -66,11 +66,36 @@ func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 		var ingredients []models.Ingredient
 		for rows.Next() {
 			var ingredient models.Ingredient
-			if err := rows.Scan(&ingredient.ID, &ingredient.Name, &ingredient.AddedDate); err != nil {
+			var addedDateStr string
+			if err := rows.Scan(&ingredient.ID, &ingredient.Name, &addedDateStr); err != nil {
 				log.Printf("HandleIngredients GET: Scan error: %v", err)
 				http.Error(w, fmt.Sprintf("Error scanning ingredients: %v", err), http.StatusInternalServerError)
 				return
 			}
+			// Parse the date string to time.Time
+			// MySQL DATETIME formats: "2006-01-02 15:04:05" or "2006-01-02 15:04:05.000000"
+			var addedDate time.Time
+			var err error
+			// Try with microseconds first (MySQL 5.6.4+)
+			addedDate, err = time.Parse("2006-01-02 15:04:05.000000", addedDateStr)
+			if err != nil {
+				// Try standard format
+				addedDate, err = time.Parse("2006-01-02 15:04:05", addedDateStr)
+				if err != nil {
+					// Try format without seconds
+					addedDate, err = time.Parse("2006-01-02 15:04", addedDateStr)
+					if err != nil {
+						// Try just date
+						addedDate, err = time.Parse("2006-01-02", addedDateStr)
+						if err != nil {
+							log.Printf("HandleIngredients GET: Date parse error for '%s': %v", addedDateStr, err)
+							// Use current time as fallback
+							addedDate = time.Now()
+						}
+					}
+				}
+			}
+			ingredient.AddedDate = addedDate
 			ingredients = append(ingredients, ingredient)
 		}
 
