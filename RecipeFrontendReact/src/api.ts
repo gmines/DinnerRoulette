@@ -87,10 +87,20 @@ export async function addWeeklyMenu(recipes: string[], weekDate: string) {
 
 // Search recipes based on ingredients (uses today's ingredients)
 export async function searchRecipes() {
-  const response = await fetch(`${BACKEND_SERVER_URL}/search-recipes`);
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Failed to search recipes: ${errorText}`);
+  try {
+    console.log('Searching recipes, backend URL:', BACKEND_SERVER_URL);
+    const response = await fetch(`${BACKEND_SERVER_URL}/search-recipes`);
+    console.log('Search recipes response status:', response.status, response.statusText);
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Search recipes error response:', errorText);
+      throw new Error(`Failed to search recipes: ${errorText}`);
+    }
+    const data = await response.json();
+    console.log('Search recipes result:', data);
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Search recipes fetch error:', error);
+    throw error;
   }
-  return response.json();
 }

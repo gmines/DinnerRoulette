@@ -177,16 +177,20 @@ func HandleWeeklyMenu(w http.ResponseWriter, r *http.Request) {
 
 func HandleSearchRecipes(w http.ResponseWriter, r *http.Request) {
 	// CORS is handled by middleware in main.go, no need to set headers here
+	log.Printf("HandleSearchRecipes: Request received - Method: %s, Path: %s, RemoteAddr: %s", r.Method, r.URL.Path, r.RemoteAddr)
 
 	if r.Method != http.MethodGet {
+		log.Printf("HandleSearchRecipes: Method not allowed: %s", r.Method)
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
+	log.Println("HandleSearchRecipes: Fetching today's ingredients")
 	// Fetch ingredients tagged to the current date (MySQL syntax)
 	rows, err := database.GetDB().Query("SELECT Name FROM Ingredients WHERE DATE(AddedDate) = CURDATE()")
 	if err != nil {
-		http.Error(w, "Failed to fetch ingredients", http.StatusInternalServerError)
+		log.Printf("HandleSearchRecipes: Database query error: %v", err)
+		http.Error(w, fmt.Sprintf("Failed to fetch ingredients: %v", err), http.StatusInternalServerError)
 		return
 	}
 	defer rows.Close()
@@ -195,18 +199,31 @@ func HandleSearchRecipes(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var ingredient string
 		if err := rows.Scan(&ingredient); err != nil {
-			http.Error(w, "Error scanning ingredients", http.StatusInternalServerError)
+			log.Printf("HandleSearchRecipes: Scan error: %v", err)
+			http.Error(w, fmt.Sprintf("Error scanning ingredients: %v", err), http.StatusInternalServerError)
 			return
 		}
 		ingredients = append(ingredients, ingredient)
 	}
 
+	log.Printf("HandleSearchRecipes: Found %d ingredients for today: %v", len(ingredients), ingredients)
+
+	if len(ingredients) == 0 {
+		log.Println("HandleSearchRecipes: No ingredients found for today")
+		// Return empty array instead of error
+		json.NewEncoder(w).Encode([]services.Recipe{})
+		return
+	}
+
 	// Call the recipe search service
+	log.Println("HandleSearchRecipes: Calling Spoonacular API")
 	recipes, err := services.SearchRecipes(ingredients)
 	if err != nil {
+		log.Printf("HandleSearchRecipes: Recipe search error: %v", err)
 		http.Error(w, fmt.Sprintf("Failed to search recipes: %v", err), http.StatusInternalServerError)
 		return
 	}
 
+	log.Printf("HandleSearchRecipes: Found %d recipes", len(recipes))
 	json.NewEncoder(w).Encode(recipes)
 }
