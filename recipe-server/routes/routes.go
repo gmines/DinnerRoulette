@@ -14,7 +14,7 @@ import (
 func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 	// Log incoming request for debugging
 	log.Printf("HandleIngredients: Method=%s, Path=%s, Origin=%s", r.Method, r.URL.Path, r.Header.Get("Origin"))
-	
+
 	// CORS is handled by middleware in main.go, no need to set headers here
 
 	if r.Method == http.MethodPost {
@@ -47,23 +47,39 @@ func HandleIngredients(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(ingredient)
 	} else if r.Method == http.MethodGet {
 		// Retrieve all ingredients
+		log.Println("HandleIngredients GET: Querying database for ingredients")
 		rows, err := database.GetDB().Query("SELECT ID, Name, AddedDate FROM Ingredients")
 		if err != nil {
-			http.Error(w, "Failed to retrieve ingredients", http.StatusInternalServerError)
+			log.Printf("HandleIngredients GET: Database query error: %v", err)
+			http.Error(w, fmt.Sprintf("Failed to retrieve ingredients: %v", err), http.StatusInternalServerError)
 			return
 		}
 		defer rows.Close()
+
+		// Check for errors from the query
+		if err := rows.Err(); err != nil {
+			log.Printf("HandleIngredients GET: Rows error: %v", err)
+			http.Error(w, fmt.Sprintf("Database rows error: %v", err), http.StatusInternalServerError)
+			return
+		}
 
 		var ingredients []models.Ingredient
 		for rows.Next() {
 			var ingredient models.Ingredient
 			if err := rows.Scan(&ingredient.ID, &ingredient.Name, &ingredient.AddedDate); err != nil {
-				http.Error(w, "Error scanning ingredients", http.StatusInternalServerError)
+				log.Printf("HandleIngredients GET: Scan error: %v", err)
+				http.Error(w, fmt.Sprintf("Error scanning ingredients: %v", err), http.StatusInternalServerError)
 				return
 			}
 			ingredients = append(ingredients, ingredient)
 		}
-		json.NewEncoder(w).Encode(ingredients)
+
+		log.Printf("HandleIngredients GET: Returning %d ingredients", len(ingredients))
+		if err := json.NewEncoder(w).Encode(ingredients); err != nil {
+			log.Printf("HandleIngredients GET: JSON encode error: %v", err)
+			http.Error(w, fmt.Sprintf("Error encoding response: %v", err), http.StatusInternalServerError)
+			return
+		}
 	} else {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 	}
