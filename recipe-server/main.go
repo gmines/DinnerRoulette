@@ -32,12 +32,9 @@ func withCORS(handler http.Handler) http.Handler {
 			AllowCredentials: false,
 		}
 	} else {
-		// Default: Allow all origins for development using AllowedOriginFunc
-		// In production, you should set CORS_ALLOWED_ORIGINS to specific origins
+		// Default: Allow all origins for development by not restricting AllowedOrigins
+		// When AllowedOrigins is nil/empty, cors allows all origins
 		corsOptions = cors.Options{
-			AllowedOriginFunc: func(origin string) bool {
-				return true // Allow all origins
-			},
 			AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 			AllowedHeaders:   []string{"Content-Type", "Authorization"},
 			AllowCredentials: false,
