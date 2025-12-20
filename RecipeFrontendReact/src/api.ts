@@ -12,11 +12,23 @@ export async function fetchIngredients() {
     if (!response.ok) {
       throw new Error('Failed to fetch ingredients');
     }
-    return response.json();
+    const data = await response.json();
+    console.log('Parsed data:', data, 'Type:', typeof data, 'IsArray:', Array.isArray(data));
+    // Ensure we always return an array
+    if (data === null || data === undefined) {
+      console.warn('Response data is null/undefined, returning empty array');
+      return [];
+    }
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error('Fetch error:', error);
     if (error instanceof TypeError && error.message.includes('fetch')) {
       throw new Error(`Network error: Cannot connect to backend at ${BACKEND_SERVER_URL}. Is the backend running?`);
+    }
+    // If JSON parsing fails, return empty array
+    if (error instanceof SyntaxError) {
+      console.error('JSON parse error, returning empty array');
+      return [];
     }
     throw error;
   }

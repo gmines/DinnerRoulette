@@ -30,10 +30,13 @@ const App: React.FC = () => {
 		try {
 			setLoading(true);
 			const data = await fetchIngredients();
-			setIngredients(data);
+			// Ensure data is always an array
+			setIngredients(Array.isArray(data) ? data : []);
 		} catch (error) {
 			setMessage('Failed to load ingredients.');
 			console.error(error);
+			// Set to empty array on error to prevent null reference
+			setIngredients([]);
 		} finally {
 			setLoading(false);
 		}
@@ -114,10 +117,10 @@ const App: React.FC = () => {
 				</section>
 
 				<section className="ingredients-list-section">
-					<h2>Today's Ingredients ({ingredients.length})</h2>
+					<h2>Today's Ingredients ({ingredients?.length || 0})</h2>
 					{loading ? (
 						<p>Loading ingredients...</p>
-					) : ingredients.length === 0 ? (
+					) : !ingredients || ingredients.length === 0 ? (
 						<p className="empty-state">No ingredients added today. Add some ingredients to search for recipes!</p>
 					) : (
 						<ul className="ingredients-list">
