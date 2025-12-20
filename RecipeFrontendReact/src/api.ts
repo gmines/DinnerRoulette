@@ -1,6 +1,7 @@
 // src/api.ts
 
-const BACKEND_SERVER_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8080';
+// Use relative URL to go through nginx proxy, or fallback to direct backend URL
+const BACKEND_SERVER_URL = process.env.REACT_APP_BACKEND_URL || '/api';
 
 // Fetch all ingredients
 export async function fetchIngredients() {
