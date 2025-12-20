@@ -4,27 +4,48 @@ const BACKEND_SERVER_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhos
 
 // Fetch all ingredients
 export async function fetchIngredients() {
-  const response = await fetch(`${BACKEND_SERVER_URL}/ingredients`);
-  if (!response.ok) {
-    throw new Error('Failed to fetch ingredients');
+  try {
+    console.log('Fetching ingredients, backend URL:', BACKEND_SERVER_URL);
+    const response = await fetch(`${BACKEND_SERVER_URL}/ingredients`);
+    console.log('Response status:', response.status);
+    if (!response.ok) {
+      throw new Error('Failed to fetch ingredients');
+    }
+    return response.json();
+  } catch (error) {
+    console.error('Fetch error:', error);
+    if (error instanceof TypeError && error.message.includes('fetch')) {
+      throw new Error(`Network error: Cannot connect to backend at ${BACKEND_SERVER_URL}. Is the backend running?`);
+    }
+    throw error;
   }
-  return response.json();
 }
 
 // Add a new ingredient
 export const addIngredient = async (name: string) => {
-  const response = await fetch(`${BACKEND_SERVER_URL}/ingredients`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ name }),
-  });
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Failed to add ingredient: ${errorText}`);
+  try {
+    console.log('Adding ingredient, backend URL:', BACKEND_SERVER_URL);
+    const response = await fetch(`${BACKEND_SERVER_URL}/ingredients`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ name }),
+    });
+    console.log('Response status:', response.status, response.statusText);
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Backend error:', errorText);
+      throw new Error(`Failed to add ingredient: ${errorText}`);
+    }
+    return response.json();
+  } catch (error) {
+    console.error('Fetch error:', error);
+    if (error instanceof TypeError && error.message.includes('fetch')) {
+      throw new Error(`Network error: Cannot connect to backend at ${BACKEND_SERVER_URL}. Is the backend running?`);
+    }
+    throw error;
   }
-  return response.json();
 };
 
 // Fetch weekly menus
