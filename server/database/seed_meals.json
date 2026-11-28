@@ -1,0 +1,205 @@
+[
+  {"name": "Cheesy Beef Tacos", "prep_minutes": 25,
+   "description": "Seasoned ground beef in crunchy or soft shells. Set out the toppings and let everyone build their own.",
+   "ingredients": ["1 lb ground beef", "1 packet taco seasoning (or 2 tbsp homemade)", "8-10 taco shells or small tortillas", "1 cup shredded cheddar", "Shredded lettuce", "1 diced tomato", "Sour cream", "Salsa"]},
+
+  {"name": "Baked Chicken Tenders", "prep_minutes": 30,
+   "description": "Crispy oven-baked tenders coated in panko and parmesan. Serve with honey mustard or ketchup for dipping.",
+   "ingredients": ["1.5 lb chicken tenderloins", "2 eggs", "1.5 cups panko breadcrumbs", "1/2 cup grated parmesan", "1 tsp garlic powder", "1 tsp paprika", "Salt and pepper", "Cooking spray", "Dipping sauces"]},
+
+  {"name": "Stovetop Mac and Cheese", "prep_minutes": 20,
+   "description": "Creamy, from-scratch mac and cheese made in one pot. Faster than the oven version and just as cheesy.",
+   "ingredients": ["1 lb elbow macaroni", "3 tbsp butter", "3 tbsp flour", "2.5 cups milk", "3 cups shredded sharp cheddar", "1/2 tsp dry mustard", "Salt and pepper"]},
+
+  {"name": "Spaghetti and Meatballs", "prep_minutes": 40,
+   "description": "Tender baked meatballs simmered in marinara over spaghetti. Make extra meatballs and freeze them for later.",
+   "ingredients": ["1 lb spaghetti", "1 lb ground beef", "1/2 cup breadcrumbs", "1/4 cup grated parmesan", "1 egg", "2 cloves garlic, minced", "1 jar (24 oz) marinara sauce", "Salt and pepper"]},
+
+  {"name": "Homemade Pizza Night", "prep_minutes": 35,
+   "description": "Store-bought dough rolled out at home so kids can add their own toppings. Pepperoni and cheese are always safe bets.",
+   "ingredients": ["1 lb pizza dough", "1 cup pizza sauce", "2 cups shredded mozzarella", "Pepperoni slices", "Optional toppings: olives, peppers, mushrooms, ham, pineapple", "Olive oil", "Cornmeal or flour for the pan"]},
+
+  {"name": "Pancakes and Bacon", "prep_minutes": 30,
+   "description": "Breakfast for dinner. Fluffy buttermilk pancakes with crispy bacon and a side of fruit.",
+   "ingredients": ["2 cups flour", "2 tbsp sugar", "2 tsp baking powder", "1 tsp baking soda", "2 cups buttermilk", "2 eggs", "3 tbsp melted butter", "1 lb bacon", "Maple syrup", "Berries or sliced bananas"]},
+
+  {"name": "Chicken Quesadillas", "prep_minutes": 20,
+   "description": "Golden tortillas stuffed with chicken and melty cheese, cut into wedges. Great way to use up leftover chicken.",
+   "ingredients": ["8 flour tortillas", "2 cups cooked shredded chicken", "2 cups shredded Mexican-blend cheese", "1 tsp cumin", "Butter for the pan", "Salsa", "Sour cream", "Guacamole (optional)"]},
+
+  {"name": "Sloppy Joes", "prep_minutes": 25,
+   "description": "Sweet and tangy beef simmered in a tomato sauce and piled onto soft buns. Messy in the best way.",
+   "ingredients": ["1 lb ground beef", "1/2 onion, finely diced", "1/2 green pepper, finely diced", "3/4 cup ketchup", "1 tbsp brown sugar", "1 tbsp Worcestershire sauce", "1 tsp yellow mustard", "6 hamburger buns"]},
+
+  {"name": "Baked Ziti", "prep_minutes": 45,
+   "description": "Pasta tossed with marinara and ricotta, topped with bubbling mozzarella. Easy to assemble ahead of time.",
+   "ingredients": ["1 lb ziti or penne", "1 jar (24 oz) marinara sauce", "1 cup ricotta", "2 cups shredded mozzarella", "1/2 cup grated parmesan", "1 tsp Italian seasoning", "Optional: 1 lb Italian sausage, browned"]},
+
+  {"name": "Cheeseburger Sliders", "prep_minutes": 25,
+   "description": "A whole tray of mini cheeseburgers baked on slider rolls at once. Little hands love the small size.",
+   "ingredients": ["1.5 lb ground beef", "12 slider rolls (one connected sheet)", "6 slices American cheese", "1/2 onion, minced", "2 tbsp butter, melted", "1 tsp sesame seeds", "Pickles, ketchup, mustard"]},
+
+  {"name": "Teriyaki Chicken Rice Bowls", "prep_minutes": 30,
+   "description": "Bite-size chicken glazed in sweet teriyaki sauce over rice, with steamed broccoli on the side.",
+   "ingredients": ["1.5 lb boneless chicken thighs, cubed", "1/2 cup soy sauce", "1/4 cup honey", "1 tbsp rice vinegar", "1 tbsp cornstarch", "2 cloves garlic, minced", "2 cups white rice", "2 cups broccoli florets"]},
+
+  {"name": "Chicken Noodle Soup", "prep_minutes": 40,
+   "description": "Classic comfort soup with tender chicken, carrots, and egg noodles. Perfect for chilly or sniffly nights.",
+   "ingredients": ["1 lb boneless chicken breasts", "8 cups chicken broth", "3 carrots, sliced", "2 celery stalks, sliced", "1/2 onion, diced", "3 cups egg noodles", "1 tsp dried thyme", "Salt and pepper"]},
+
+  {"name": "Grilled Cheese and Tomato Soup", "prep_minutes": 20,
+   "description": "Buttery, golden grilled cheese sandwiches for dunking into warm tomato soup. Ready in twenty minutes.",
+   "ingredients": ["8 slices sandwich bread", "8 slices cheddar or American cheese", "Butter", "1 can (28 oz) crushed tomatoes", "1 cup chicken or vegetable broth", "1/2 cup heavy cream", "1 tsp sugar", "Salt and pepper"]},
+
+  {"name": "Mini Meatloaves", "prep_minutes": 45,
+   "description": "Individual meatloaves baked in a muffin tin with a sweet ketchup glaze. They cook in half the time of a full loaf.",
+   "ingredients": ["1.5 lb ground beef", "1 egg", "1/2 cup breadcrumbs", "1/3 cup milk", "1/2 onion, grated", "1/2 cup ketchup", "2 tbsp brown sugar", "1 tsp Worcestershire sauce", "Salt and pepper"]},
+
+  {"name": "Sheet Pan Sausage and Potatoes", "prep_minutes": 35,
+   "description": "Smoked sausage, baby potatoes, and green beans roasted together on one pan. Almost no cleanup.",
+   "ingredients": ["1 package (14 oz) smoked sausage, sliced", "1.5 lb baby potatoes, halved", "2 cups green beans, trimmed", "3 tbsp olive oil", "1 tsp garlic powder", "1 tsp paprika", "Salt and pepper"]},
+
+  {"name": "Chicken Fried Rice", "prep_minutes": 25,
+   "description": "Better than takeout and a great use for leftover rice. Peas, carrots, egg, and chicken in every bite.",
+   "ingredients": ["4 cups cooked rice (day-old is best)", "1 lb chicken breast, diced", "1 cup frozen peas and carrots", "2 eggs", "3 tbsp soy sauce", "1 tbsp sesame oil", "2 green onions, sliced", "2 tbsp vegetable oil"]},
+
+  {"name": "Fish Sticks and Oven Fries", "prep_minutes": 30,
+   "description": "Homemade crispy fish sticks with oven-baked fries and tartar sauce or ketchup. A gentle way to get kids eating fish.",
+   "ingredients": ["1.5 lb cod or tilapia fillets, cut into strips", "1 cup flour", "2 eggs", "1.5 cups panko breadcrumbs", "1 bag frozen fries (or 3 potatoes cut into wedges)", "Lemon wedges", "Tartar sauce or ketchup"]},
+
+  {"name": "Hot Dogs and Baked Beans", "prep_minutes": 20,
+   "description": "Grilled or pan-seared hot dogs with sweet baked beans and corn on the cob. Backyard cookout vibes any night.",
+   "ingredients": ["8 hot dogs", "8 hot dog buns", "1 can (28 oz) baked beans", "4 ears of corn (or 1 bag frozen corn)", "Ketchup, mustard, relish", "Butter"]},
+
+  {"name": "Beef and Bean Burritos", "prep_minutes": 25,
+   "description": "Big flour tortillas wrapped around seasoned beef, refried beans, rice, and cheese. Wrap extras in foil for lunches.",
+   "ingredients": ["1 lb ground beef", "1 can (16 oz) refried beans", "1 packet taco seasoning", "2 cups cooked rice", "8 large flour tortillas", "2 cups shredded cheddar", "Salsa and sour cream"]},
+
+  {"name": "Chicken Alfredo", "prep_minutes": 30,
+   "description": "Fettuccine in a rich, creamy parmesan sauce with sliced chicken. Toss in broccoli if you're feeling brave.",
+   "ingredients": ["1 lb fettuccine", "1 lb chicken breast", "4 tbsp butter", "2 cloves garlic, minced", "1.5 cups heavy cream", "1.5 cups grated parmesan", "Salt and pepper", "Optional: 2 cups broccoli florets"]},
+
+  {"name": "Slow Cooker Pulled Pork Sandwiches", "prep_minutes": 480,
+   "description": "Ten minutes of work in the morning, dinner is ready by evening. Shred, toss with BBQ sauce, and pile on buns.",
+   "ingredients": ["3 lb pork shoulder", "1 onion, sliced", "1 cup BBQ sauce, plus more for serving", "1/2 cup chicken broth", "2 tbsp brown sugar", "1 tbsp paprika", "1 tsp garlic powder", "8 hamburger buns", "Coleslaw (optional)"]},
+
+  {"name": "BBQ Chicken Drumsticks", "prep_minutes": 50,
+   "description": "Sticky, saucy drumsticks baked until tender. Kids love eating chicken they can hold.",
+   "ingredients": ["10 chicken drumsticks", "1 cup BBQ sauce", "1 tbsp olive oil", "1 tsp garlic powder", "1 tsp smoked paprika", "Salt and pepper"]},
+
+  {"name": "Lasagna Roll-Ups", "prep_minutes": 50,
+   "description": "All the flavor of lasagna rolled into individual portions. Easier to serve and kids like having their own.",
+   "ingredients": ["12 lasagna noodles", "15 oz ricotta", "2 cups shredded mozzarella, divided", "1/2 cup grated parmesan", "1 egg", "1 jar (24 oz) marinara sauce", "1 tsp Italian seasoning", "Optional: 10 oz frozen spinach, thawed and squeezed"]},
+
+  {"name": "Chicken Pot Pie", "prep_minutes": 50,
+   "description": "Creamy chicken and vegetable filling under a flaky store-bought crust. Rotisserie chicken makes it quick.",
+   "ingredients": ["2 cups cooked chicken, diced", "2 cups frozen mixed vegetables", "1/3 cup butter", "1/3 cup flour", "1.75 cups chicken broth", "2/3 cup milk", "1/2 onion, diced", "2 refrigerated pie crusts", "Salt and pepper"]},
+
+  {"name": "Shepherd's Pie", "prep_minutes": 50,
+   "description": "Savory ground beef and veggies under a fluffy blanket of mashed potatoes, baked until golden.",
+   "ingredients": ["1.5 lb ground beef", "1 onion, diced", "2 cups frozen peas and carrots", "2 tbsp tomato paste", "1 tbsp Worcestershire sauce", "1 cup beef broth", "2.5 lb potatoes", "4 tbsp butter", "1/2 cup milk", "1/2 cup shredded cheddar"]},
+
+  {"name": "Butter Noodles with Peas and Parmesan", "prep_minutes": 15,
+   "description": "The ultimate picky-eater meal, ready in fifteen minutes. Add rotisserie chicken to round it out.",
+   "ingredients": ["1 lb egg noodles or bowtie pasta", "4 tbsp butter", "1 cup frozen peas", "3/4 cup grated parmesan", "Salt and pepper", "Optional: shredded rotisserie chicken"]},
+
+  {"name": "Honey Garlic Chicken Bites", "prep_minutes": 30,
+   "description": "Crispy pan-fried chicken pieces tossed in a sweet honey garlic glaze. Serve over rice with a veggie.",
+   "ingredients": ["1.5 lb chicken breast, cut into bites", "1/3 cup cornstarch", "1/3 cup honey", "3 tbsp soy sauce", "3 cloves garlic, minced", "2 tbsp vegetable oil", "2 cups white rice", "Green beans or broccoli"]},
+
+  {"name": "Sheet Pan Nachos", "prep_minutes": 20,
+   "description": "A whole tray of chips loaded with beef, beans, and cheese, then baked. Everyone digs in from the middle.",
+   "ingredients": ["1 large bag tortilla chips", "1 lb ground beef or turkey", "1 packet taco seasoning", "1 can (15 oz) black beans, rinsed", "3 cups shredded Mexican-blend cheese", "Diced tomatoes", "Sour cream", "Guacamole", "Sliced olives (optional)"]},
+
+  {"name": "French Bread Pizzas", "prep_minutes": 20,
+   "description": "A loaf of French bread split in half and turned into giant pizzas. Faster than dough and very crispy.",
+   "ingredients": ["1 loaf French bread", "1 cup pizza sauce", "2 cups shredded mozzarella", "Pepperoni slices", "2 tbsp butter, melted", "1/2 tsp garlic powder"]},
+
+  {"name": "Chicken Caesar Wraps", "prep_minutes": 20,
+   "description": "Grilled chicken, crunchy romaine, parmesan, and Caesar dressing rolled up in a tortilla. Light but filling.",
+   "ingredients": ["1 lb chicken breast", "4 large flour tortillas", "1 head romaine, chopped", "1/2 cup Caesar dressing", "1/2 cup shaved parmesan", "1 cup croutons, crushed", "Salt and pepper"]},
+
+  {"name": "Swedish Meatballs with Egg Noodles", "prep_minutes": 35,
+   "description": "Little meatballs in a creamy, savory gravy spooned over buttered egg noodles.",
+   "ingredients": ["1 lb ground beef (or half beef, half pork)", "1/2 cup breadcrumbs", "1 egg", "1/4 tsp allspice", "3 tbsp butter", "3 tbsp flour", "2 cups beef broth", "1/2 cup sour cream", "12 oz egg noodles"]},
+
+  {"name": "Beef Stroganoff", "prep_minutes": 35,
+   "description": "Strips of beef and mushrooms in a tangy sour cream sauce over noodles. Skip the mushrooms for picky kids.",
+   "ingredients": ["1.5 lb sirloin, thinly sliced", "8 oz mushrooms, sliced (optional)", "1/2 onion, diced", "2 tbsp flour", "2 cups beef broth", "1 tbsp Worcestershire sauce", "3/4 cup sour cream", "12 oz egg noodles", "2 tbsp butter"]},
+
+  {"name": "Mild Chili with Cornbread", "prep_minutes": 50,
+   "description": "Kid-mild beef and bean chili with a sweet cornbread on the side. Set out cheese and sour cream for topping.",
+   "ingredients": ["1.5 lb ground beef", "1 onion, diced", "1 can (15 oz) kidney beans", "1 can (15 oz) pinto beans", "1 can (28 oz) crushed tomatoes", "2 tbsp mild chili powder", "1 tsp cumin", "1 box cornbread mix (plus egg and milk)", "Shredded cheddar and sour cream"]},
+
+  {"name": "Breakfast Burritos", "prep_minutes": 25,
+   "description": "Scrambled eggs, sausage, potatoes, and cheese wrapped in a warm tortilla. Breakfast for dinner, handheld.",
+   "ingredients": ["8 eggs", "1/2 lb breakfast sausage", "2 cups frozen diced hash browns", "1.5 cups shredded cheddar", "6 large flour tortillas", "Salsa", "Butter"]},
+
+  {"name": "French Toast Sticks with Sausage", "prep_minutes": 25,
+   "description": "Cinnamon French toast cut into dippable sticks with sausage links. Pass the syrup.",
+   "ingredients": ["8 thick slices bread", "4 eggs", "3/4 cup milk", "1 tsp cinnamon", "1 tsp vanilla", "Butter for the pan", "1 package breakfast sausage links", "Maple syrup", "Fruit on the side"]},
+
+  {"name": "Corn Dog Muffins", "prep_minutes": 30,
+   "description": "Hot dog pieces baked into sweet cornbread muffins. All the fun of corn dogs with no frying.",
+   "ingredients": ["2 boxes (8.5 oz) cornbread mix", "2 eggs", "2/3 cup milk", "6 hot dogs, cut into 1-inch pieces", "1/2 cup shredded cheddar (optional)", "Ketchup and mustard", "Carrot sticks or apple slices"]},
+
+  {"name": "Chicken Parmesan", "prep_minutes": 45,
+   "description": "Breaded chicken cutlets topped with marinara and melted mozzarella, served with spaghetti.",
+   "ingredients": ["2 large chicken breasts, halved into cutlets", "1 cup Italian breadcrumbs", "1/2 cup grated parmesan", "2 eggs", "1.5 cups marinara sauce", "1.5 cups shredded mozzarella", "1 lb spaghetti", "Olive oil"]},
+
+  {"name": "Cheese Tortellini with Marinara", "prep_minutes": 20,
+   "description": "Store-bought cheese tortellini in warm marinara with garlic bread. A busy-night lifesaver.",
+   "ingredients": ["20 oz refrigerated cheese tortellini", "1 jar (24 oz) marinara sauce", "1/2 cup grated parmesan", "1 loaf garlic bread", "Bagged salad (optional)"]},
+
+  {"name": "Sweet and Sour Chicken", "prep_minutes": 35,
+   "description": "Crispy chicken pieces tossed with pineapple and peppers in a bright sweet and sour sauce. Serve over rice.",
+   "ingredients": ["1.5 lb chicken breast, cubed", "1/2 cup cornstarch", "2 eggs", "1 can (8 oz) pineapple chunks", "1 bell pepper, chopped", "1/2 cup ketchup", "1/2 cup sugar", "1/3 cup rice vinegar", "2 tbsp soy sauce", "2 cups white rice"]},
+
+  {"name": "Pork Chops with Applesauce", "prep_minutes": 30,
+   "description": "Juicy seared pork chops with warm cinnamon applesauce, mashed potatoes, and green beans.",
+   "ingredients": ["4 boneless pork chops", "1 tbsp olive oil", "1 tsp garlic powder", "1 tsp paprika", "2 cups applesauce", "1/2 tsp cinnamon", "Instant or homemade mashed potatoes", "Green beans", "Salt and pepper"]},
+
+  {"name": "Cheesy Chicken and Rice Casserole", "prep_minutes": 55,
+   "description": "Chicken, rice, and broccoli baked together in a creamy cheesy sauce. One dish, whole meal.",
+   "ingredients": ["2 cups cooked chicken, diced", "3 cups cooked rice", "2 cups broccoli florets", "1 can cream of chicken soup", "1 cup sour cream", "2 cups shredded cheddar", "1/2 cup crushed butter crackers", "Salt and pepper"]},
+
+  {"name": "Stuffed Shells", "prep_minutes": 50,
+   "description": "Jumbo pasta shells filled with three cheeses and baked in marinara. Freezes beautifully.",
+   "ingredients": ["12 oz jumbo pasta shells", "15 oz ricotta", "2 cups shredded mozzarella, divided", "1/2 cup grated parmesan", "1 egg", "1 tsp Italian seasoning", "1 jar (24 oz) marinara sauce"]},
+
+  {"name": "One-Pot Cheeseburger Pasta", "prep_minutes": 30,
+   "description": "Ground beef, pasta, and cheese cooked together in one pot. Tastes like the boxed kind, only better.",
+   "ingredients": ["1 lb ground beef", "2 cups elbow macaroni", "2 cups beef broth", "1 cup milk", "1 can (8 oz) tomato sauce", "1 tsp onion powder", "1 tsp paprika", "2 cups shredded cheddar", "Salt and pepper"]},
+
+  {"name": "Chicken Lo Mein", "prep_minutes": 25,
+   "description": "Slurpable noodles stir-fried with chicken and veggies in a savory sauce. Spaghetti works if you don't have lo mein noodles.",
+   "ingredients": ["8 oz lo mein noodles or spaghetti", "1 lb chicken breast, thinly sliced", "2 cups coleslaw mix or shredded cabbage", "1 carrot, julienned", "3 tbsp soy sauce", "1 tbsp oyster sauce", "1 tbsp sesame oil", "1 tsp sugar", "2 cloves garlic, minced"]},
+
+  {"name": "Baked Potato Bar", "prep_minutes": 60,
+   "description": "Fluffy baked potatoes with a spread of toppings so everyone builds their own. Mostly hands-off oven time.",
+   "ingredients": ["6 russet potatoes", "Olive oil and coarse salt", "Shredded cheddar", "Sour cream", "Butter", "Cooked bacon bits", "Steamed broccoli", "Chili or pulled pork (optional)", "Green onions"]},
+
+  {"name": "Walking Tacos", "prep_minutes": 20,
+   "description": "Taco meat and toppings spooned right into single-serve bags of corn chips. Eat it with a fork, straight from the bag.",
+   "ingredients": ["1 lb ground beef", "1 packet taco seasoning", "6 single-serve bags corn chips or nacho chips", "1 cup shredded cheddar", "Shredded lettuce", "Diced tomatoes", "Sour cream", "Salsa"]},
+
+  {"name": "Pigs in a Blanket", "prep_minutes": 25,
+   "description": "Mini sausages wrapped in crescent dough and baked until golden. Serve with mac and cheese or a veggie tray.",
+   "ingredients": ["1 can (8 oz) crescent roll dough", "1 package (14 oz) cocktail sausages", "1 egg, beaten", "Sesame seeds (optional)", "Ketchup and mustard", "Carrot and cucumber sticks"]},
+
+  {"name": "Baked Ham and Cheese Sliders", "prep_minutes": 25,
+   "description": "Ham and Swiss on sweet rolls, brushed with a buttery glaze and baked until melty.",
+   "ingredients": ["12 sweet Hawaiian-style rolls (one connected sheet)", "3/4 lb sliced deli ham", "6 slices Swiss cheese", "4 tbsp butter, melted", "1 tbsp Dijon mustard", "1 tsp Worcestershire sauce", "1 tsp poppy seeds"]},
+
+  {"name": "Mild Chicken Enchiladas", "prep_minutes": 45,
+   "description": "Tortillas rolled around cheesy chicken, smothered in mild red sauce, and baked until bubbly.",
+   "ingredients": ["3 cups cooked shredded chicken", "10 small flour tortillas", "1 can (19 oz) mild red enchilada sauce", "3 cups shredded Mexican-blend cheese", "4 oz cream cheese, softened", "1 tsp cumin", "Sour cream for serving"]},
+
+  {"name": "Honey Glazed Salmon with Rice", "prep_minutes": 25,
+   "description": "Salmon baked with a sweet honey soy glaze that even fish-skeptical kids tend to like. Serve with rice and peas.",
+   "ingredients": ["1.5 lb salmon fillets", "3 tbsp honey", "2 tbsp soy sauce", "1 tbsp butter, melted", "1 clove garlic, minced", "2 cups white rice", "2 cups frozen peas"]},
+
+  {"name": "Turkey Burgers with Sweet Potato Fries", "prep_minutes": 35,
+   "description": "Juicy turkey burgers on toasted buns with crispy baked sweet potato fries.",
+   "ingredients": ["1.5 lb ground turkey", "1/3 cup breadcrumbs", "1 egg", "1 tsp garlic powder", "1 tsp onion powder", "6 hamburger buns", "Cheese slices", "2 large sweet potatoes, cut into fries", "2 tbsp olive oil", "Lettuce, tomato, ketchup"]}
+]

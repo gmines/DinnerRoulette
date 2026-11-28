@@ -1,67 +1,36 @@
-version: '3.8'
-
 services:
-  # MySQL Database
   db:
     image: mysql:8.0
-    container_name: recipeasy-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-    ports:
-      - "${MYSQL_PORT:-3306}:3306"
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-dinner_roulette}
+      MYSQL_USER: ${MYSQL_USER:-dinner}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
-      interval: 10s
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
       timeout: 5s
-      retries: 5
-    networks:
-      - recipeasy-network
+      retries: 20
 
-  # Go Backend API
   backend:
-    build:
-      context: ./recipe-server
-      dockerfile: Dockerfile
-    container_name: recipeasy-backend
+    build: ./server
     restart: unless-stopped
     environment:
-      DATABASE_URL: ${DATABASE_URL}
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
-      SPOONACULAR_API_KEY: ${SPOONACULAR_API_KEY}
-    ports:
-      - "${BACKEND_PORT:-8080}:8080"
+      DATABASE_URL: ${MYSQL_USER:-dinner}:${MYSQL_PASSWORD}@tcp(db:3306)/${MYSQL_DATABASE:-dinner_roulette}
     depends_on:
       db:
         condition: service_healthy
-    networks:
-      - recipeasy-network
 
-  # React Frontend with Nginx
   frontend:
-    build:
-      context: ./RecipeFrontendReact
-      dockerfile: Dockerfile
-      args:
-        REACT_APP_BACKEND_URL: ${REACT_APP_BACKEND_URL:-/api}
-    container_name: recipeasy-frontend
+    build: ./web
     restart: unless-stopped
     ports:
       - "${FRONTEND_PORT:-3000}:80"
     depends_on:
       - backend
-    networks:
-      - recipeasy-network
-
-networks:
-  recipeasy-network:
-    driver: bridge
 
 volumes:
   mysql_data:
-

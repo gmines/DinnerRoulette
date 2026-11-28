@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dinner-roulette-config
+  namespace: dinner-roulette
+data:
+  MYSQL_DATABASE: "dinner_roulette"
+  MYSQL_USER: "dinner"
+
